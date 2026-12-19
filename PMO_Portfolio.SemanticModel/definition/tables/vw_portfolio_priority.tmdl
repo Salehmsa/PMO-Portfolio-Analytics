@@ -1,0 +1,95 @@
+table vw_portfolio_priority
+	lineageTag: 801a9b05-04f9-4e17-ae5a-e310ad3bf395
+
+	column project_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 5a5625e9-3f2f-4ce6-bd8f-a86dfa120117
+		summarizeBy: none
+		sourceColumn: project_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column project_code
+		dataType: string
+		lineageTag: 7c5eef4e-edfd-4803-9764-8cd2f5f35136
+		summarizeBy: none
+		sourceColumn: project_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column project_name
+		dataType: string
+		lineageTag: 2b2a29f4-daa6-4271-a34f-b9474f615d61
+		summarizeBy: none
+		sourceColumn: project_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column strategic_score
+		dataType: int64
+		formatString: 0
+		lineageTag: 576432eb-5b48-4ed9-b68f-5e7cb5fb0ff6
+		summarizeBy: sum
+		sourceColumn: strategic_score
+
+		annotation SummarizationSetBy = Automatic
+
+	column perf_index
+		dataType: double
+		formatString: 0.00
+		lineageTag: 29d8adf7-295d-4404-ae4f-f630c3f877c6
+		summarizeBy: sum
+		sourceColumn: perf_index
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column avg_open_risk
+		dataType: double
+		formatString: 0.0
+		lineageTag: 528b0376-977a-4d4a-b0de-7804269caed6
+		summarizeBy: sum
+		sourceColumn: avg_open_risk
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column priority_score
+		dataType: double
+		formatString: 0.0
+		lineageTag: b36bec10-2a2b-4807-ad0b-dc161ce13ab5
+		summarizeBy: sum
+		sourceColumn: priority_score
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column decision
+		dataType: string
+		lineageTag: 2347ca51-b576-4a38-8ca4-e455f41d9309
+		summarizeBy: none
+		sourceColumn: decision
+
+		annotation SummarizationSetBy = Automatic
+
+	column decision_reason
+		dataType: string
+		lineageTag: dbc6531a-4682-4665-982f-3f72d8b712e2
+		summarizeBy: none
+		sourceColumn: decision_reason
+
+		annotation SummarizationSetBy = Automatic
+
+	partition vw_portfolio_priority = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database("DESKTOP-56PKSL9", "PMO_Analytics"),
+				    dbo_vw_portfolio_priority = Source{[Schema="dbo",Item="vw_portfolio_priority"]}[Data]
+				in
+				    dbo_vw_portfolio_priority
+

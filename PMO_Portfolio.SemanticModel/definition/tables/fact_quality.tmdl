@@ -1,0 +1,87 @@
+table fact_quality
+	lineageTag: 83f1b3b9-b063-43b6-8f98-272891b2d8f0
+
+	column quality_id
+		dataType: int64
+		formatString: 0
+		lineageTag: da3206d8-9a9d-484c-a1ad-9ab3c75bbbdf
+		summarizeBy: sum
+		sourceColumn: quality_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column project_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 38b05c5c-a8f8-4c19-8cd8-517536be8bf0
+		summarizeBy: none
+		sourceColumn: project_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column deliverable_name
+		dataType: string
+		lineageTag: 6c51a36a-71ac-4cac-a602-ae40d0830e16
+		summarizeBy: none
+		sourceColumn: deliverable_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column delivered_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 7b531819-7ee2-4e75-a2d5-1f4c3bd436f5
+		summarizeBy: none
+		sourceColumn: delivered_date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column accepted_first_time
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: cff18a18-622b-471f-8d36-2417a2f4e774
+		summarizeBy: none
+		sourceColumn: accepted_first_time
+
+		annotation SummarizationSetBy = Automatic
+
+	column rework_hours
+		dataType: double
+		lineageTag: 2d1800bc-1e55-4760-8f8a-3a2516447f2a
+		summarizeBy: sum
+		sourceColumn: rework_hours
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column defects_found
+		dataType: int64
+		formatString: 0
+		lineageTag: f1cb8261-b2e1-46b8-bf5f-24cbafa6b1bc
+		summarizeBy: sum
+		sourceColumn: defects_found
+
+		annotation SummarizationSetBy = Automatic
+
+	column defect_severity
+		dataType: string
+		lineageTag: bf3ebca2-74a6-4b89-a702-eb2355d39a8f
+		summarizeBy: none
+		sourceColumn: defect_severity
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fact_quality = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database("DESKTOP-56PKSL9", "PMO_Analytics"),
+				    dbo_fact_quality = Source{[Schema="dbo",Item="fact_quality"]}[Data]
+				in
+				    dbo_fact_quality
+
+	annotation PBI_ResultType = Table
+

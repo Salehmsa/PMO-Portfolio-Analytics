@@ -1,0 +1,307 @@
+table _Measures
+	lineageTag: 65cdfa13-ea7e-47af-9f19-5f70a52f2830
+
+	/// Planned Value: budgeted cost of work scheduled to date, summed over each project's latest snapshot (SAR).
+	measure PV = SUM ( vw_last_snapshot[pv_sar] )
+		formatString: #,0
+		displayFolder: 1 EVM Core
+		lineageTag: 721d8b8c-1c5e-4e2d-9a44-083c0dda006e
+
+	/// Earned Value: budgeted cost of work actually completed, summed over each project's latest snapshot (SAR).
+	measure EV = SUM ( vw_last_snapshot[ev_sar] )
+		formatString: #,0
+		displayFolder: 1 EVM Core
+		lineageTag: 904ca4f7-b679-43a1-9253-5f5e0d6f254e
+
+	/// Actual Cost: money actually spent to date, summed over each project's latest snapshot (SAR).
+	measure AC = SUM ( vw_last_snapshot[ac_sar] )
+		formatString: #,0
+		displayFolder: 1 EVM Core
+		lineageTag: a77c41f1-a1a9-4d3b-b06c-fddfec6e4ae4
+
+	/// Estimate At Completion: forecast final cost, summed over each project's latest snapshot (SAR).
+	measure EAC = SUM ( vw_last_snapshot[eac_sar] )
+		formatString: #,0
+		displayFolder: 1 EVM Core
+		lineageTag: 8ef06953-f81b-426d-b3d9-7b05012b90c0
+
+	/// Cost Performance Index = EV / AC (ratio of sums, not an average of ratios). Below 1 = over budget.
+	measure CPI = DIVIDE ( [EV], [AC] )
+		formatString: 0.00
+		displayFolder: 1 EVM Core
+		lineageTag: 0df90875-fae3-4acc-9d4b-e23de7edd5ad
+
+	/// Schedule Performance Index = EV / PV. Below 1 = behind plan. Converges to 1.0 at completion, so real delay is measured with milestone delay days.
+	measure SPI = DIVIDE ( [EV], [PV] )
+		formatString: 0.00
+		displayFolder: 1 EVM Core
+		lineageTag: 54d8b83e-2a7e-4817-8af9-3eef48352a01
+
+	/// MIN(CPI, SPI): the weaker of cost and schedule performance, used for RAG status.
+	measure 'Performance Index' = MIN ( [CPI], [SPI] )
+		formatString: 0.00
+		displayFolder: 1 EVM Core
+		lineageTag: 31ed0576-3e14-4027-bc9d-9b0d98d91ede
+
+	/// RAG status from Performance Index: green >= 0.95, yellow 0.85-0.95, red < 0.85.
+	measure 'Portfolio RAG' =
+			
+			SWITCH (
+			    TRUE (),
+			    [Performance Index] >= 0.95, "أخضر",
+			    [Performance Index] >= 0.85, "أصفر",
+			    "أحمر"
+			)
+		displayFolder: 2 Portfolio Status
+		lineageTag: 908c98ca-268a-4a3a-b455-602a3a2446f7
+
+	/// Number of distinct projects in the current filter (latest snapshot).
+	measure Projects = DISTINCTCOUNT ( vw_last_snapshot[project_id] )
+		formatString: #,0
+		displayFolder: 2 Portfolio Status
+		lineageTag: 663217b2-16a1-4aa6-9cf5-99b2f3a09d18
+
+	/// Active projects with RAG status green.
+	measure 'Active Green' = CALCULATE ( [Active Projects], vw_last_snapshot[rag_status] = "أخضر" )
+		formatString: #,0
+		displayFolder: 2 Portfolio Status
+		lineageTag: a0101516-6a15-4faf-b7ea-a2d7fddb0c9e
+
+	/// Active projects with RAG status yellow.
+	measure 'Active Yellow' = CALCULATE ( [Active Projects], vw_last_snapshot[rag_status] = "أصفر" )
+		formatString: #,0
+		displayFolder: 2 Portfolio Status
+		lineageTag: c9ff8a12-77b7-4da3-a314-62892f5a6222
+
+	/// Active projects with RAG status red.
+	measure 'Active Red' = CALCULATE ( [Active Projects], vw_last_snapshot[rag_status] = "أحمر" )
+		formatString: #,0
+		displayFolder: 2 Portfolio Status
+		lineageTag: 71f68805-ef08-4ba4-a5f9-59b6f760f09a
+
+	/// CPI per month = sum(EV) / sum(AC) across all snapshots of that month. The mix of projects changes as projects finish, so read the trend with that in mind.
+	measure 'CPI Monthly' =
+			
+			DIVIDE (
+			    SUM ( fact_project_snapshot[ev_sar] ),
+			    SUM ( fact_project_snapshot[ac_sar] )
+			)
+		formatString: 0.00
+		displayFolder: 3 Trends
+		lineageTag: 767f1a2d-631c-4c16-b382-28fc4d11ac06
+
+	/// SPI per month = sum(EV) / sum(PV) across all snapshots of that month.
+	measure 'SPI Monthly' =
+			
+			DIVIDE (
+			    SUM ( fact_project_snapshot[ev_sar] ),
+			    SUM ( fact_project_snapshot[pv_sar] )
+			)
+		formatString: 0.00
+		displayFolder: 3 Trends
+		lineageTag: 757dfeb5-6ebc-4aba-9b9b-32065a80225b
+
+	/// Budget At Completion: approved total budget of the projects in the current filter (SAR).
+	measure BAC = SUM ( dim_project[bac_sar] )
+		formatString: #,0
+		displayFolder: 1 EVM Core
+		lineageTag: e6c1e678-cded-4ce8-892a-8aeefabaf718
+
+	/// Variance At Completion = BAC - EAC. Negative means a forecast cost overrun (SAR).
+	measure VAC = [BAC] - [EAC]
+		formatString: #,0
+		displayFolder: 1 EVM Core
+		lineageTag: a57706a0-48f0-488b-b5b2-ee0e9fc1f55d
+
+	/// Forecast cost overrun as a share of budget = (EAC - BAC) / BAC.
+	measure 'Overrun %' = DIVIDE ( [EAC] - [BAC], [BAC] )
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: 1 EVM Core
+		lineageTag: fc35149d-fe72-4e11-99ce-4b1726c9cc3a
+
+	/// Projects still running: status is not completed, stopped or cancelled.
+	measure 'Active Projects' =
+			
+			CALCULATE (
+			    [Projects],
+			    NOT ( dim_project[status] IN { "مكتمل", "متوقف", "ملغى", "ملغي" } )
+			)
+		formatString: #,0
+		displayFolder: 2 Portfolio Status
+		lineageTag: 887c763c-b095-4e2f-874a-ff975d4f0deb
+
+	/// Hours logged in timesheets.
+	measure 'Total Hours' = SUM ( fact_timesheet[hours_logged] )
+		formatString: #,0
+		displayFolder: 7 Resources
+		lineageTag: fbbedc8f-0b8a-45d6-967f-ec3d8b415792
+
+	/// Overtime hours logged in timesheets.
+	measure 'Overtime Hours' = SUM ( fact_timesheet[overtime_hours] )
+		formatString: #,0
+		displayFolder: 7 Resources
+		lineageTag: 2bf51119-7d74-4ab0-9a91-dd209fc034d3
+
+	/// Labor cost from timesheets (SAR).
+	measure 'Labor Cost' = SUM ( fact_timesheet[cost_sar] )
+		formatString: #,0
+		displayFolder: 7 Resources
+		lineageTag: 7a7437e7-6af1-4f9f-b386-a20de0d97ff1
+
+	/// Risks not yet closed (no closed date).
+	measure 'Open Risks' = CALCULATE ( COUNTROWS ( fact_risk ), ISBLANK ( fact_risk[closed_date] ) )
+		formatString: #,0
+		displayFolder: 5 Risk
+		lineageTag: 646dfc2c-6f49-4ec3-bfb5-7b312cc514ea
+
+	/// Total financial exposure of open risks (SAR).
+	measure 'Open Risk Exposure' = CALCULATE ( SUM ( fact_risk[exposure_sar] ), ISBLANK ( fact_risk[closed_date] ) )
+		formatString: #,0
+		displayFolder: 5 Risk
+		lineageTag: 141606d9-28dd-41ea-a380-34f44acbf658
+
+	/// Average risk score (probability x impact, max 25) of open risks.
+	measure 'Avg Open Risk Score' = CALCULATE ( AVERAGE ( fact_risk[risk_score] ), ISBLANK ( fact_risk[closed_date] ) )
+		formatString: 0.0
+		displayFolder: 5 Risk
+		lineageTag: 00727d74-8798-4832-a423-8b476c98845e
+
+	/// Open risks with score >= 15.
+	measure 'High Risks' = CALCULATE ( COUNTROWS ( fact_risk ), ISBLANK ( fact_risk[closed_date] ), fact_risk[risk_score] >= 15 )
+		formatString: #,0
+		displayFolder: 5 Risk
+		lineageTag: 37577753-5b1a-4df0-aa31-7a0e29eaaa26
+
+	/// Average milestone delay in days (actual date minus planned date).
+	measure 'Avg Delay Days' = AVERAGE ( fact_milestone[delay_days] )
+		formatString: 0.0
+		displayFolder: 4 Schedule
+		lineageTag: 40823cc0-d80b-45c5-9ab5-c1e2f859aa7e
+
+	/// Share of milestones delayed by more than 7 days, out of milestones with a known delay.
+	measure 'Late Milestones %' =
+			
+			DIVIDE (
+			    CALCULATE ( COUNTROWS ( fact_milestone ), fact_milestone[delay_days] > 7 ),
+			    CALCULATE ( COUNTROWS ( fact_milestone ), NOT ISBLANK ( fact_milestone[delay_days] ) )
+			)
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: 4 Schedule
+		lineageTag: 42e6fb3c-fe3d-46d7-9c4e-3a91103b9a2b
+
+	/// Share of deliverables accepted by the client at first submission.
+	measure 'First-Time Acceptance %' =
+			
+			DIVIDE (
+			    CALCULATE ( COUNTROWS ( fact_quality ), fact_quality[accepted_first_time] = TRUE () ),
+			    COUNTROWS ( fact_quality )
+			)
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: 6 Quality & Change
+		lineageTag: 16026c15-c586-4f83-bb40-dea192213955
+
+	/// Cost impact of approved change requests (SAR).
+	measure 'Approved Change Cost' = CALCULATE ( SUM ( fact_change_request[cost_impact_sar] ), fact_change_request[decision] = "معتمد" )
+		formatString: #,0
+		displayFolder: 6 Quality & Change
+		lineageTag: 3cc74769-653e-4f1c-8938-fef1410a0902
+
+	/// Available hours = monthly capacity of each employee for each month with logged time. Use by role, employee or month, not by project.
+	measure 'Capacity Hours' =
+			
+			SUMX (
+			    SUMMARIZE (
+			        fact_timesheet,
+			        dim_employee[employee_id],
+			        dim_employee[monthly_capacity_hours],
+			        dim_date[year],
+			        dim_date[month_num]
+			    ),
+			    dim_employee[monthly_capacity_hours]
+			)
+		formatString: #,0
+		displayFolder: 7 Resources
+		lineageTag: 4f00b2ad-49ce-4751-92d3-becd088793e1
+
+	/// Total hours / capacity hours. Above 100% = overloaded, below 60% = under-used.
+	measure 'Utilization %' = DIVIDE ( [Total Hours], [Capacity Hours] )
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: 7 Resources
+		lineageTag: bd451fa0-9f6a-4719-9b09-819fc0a1344e
+
+	/// Cost Variance = EV - AC. Negative = over budget so far (SAR).
+	measure CV = [EV] - [AC]
+		formatString: #,0
+		displayFolder: 1 EVM Core
+		lineageTag: c396ce9e-58d6-4e4a-9844-c245809413d5
+
+	/// Schedule Variance = EV - PV. Negative = behind plan (SAR).
+	measure SV = [EV] - [PV]
+		formatString: #,0
+		displayFolder: 1 EVM Core
+		lineageTag: e789fdb7-53a1-453c-8091-2a9a69ef0954
+
+	/// Portfolio completion = EV / BAC.
+	measure 'Progress %' = DIVIDE ( [EV], [BAC] )
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: 1 EVM Core
+		lineageTag: 3bf1c96d-1feb-4ce3-93e3-51b0c1a5b11f
+
+	/// Number of projects in the priority model (ongoing projects), by decision.
+	measure 'Priority Projects' = DISTINCTCOUNT ( vw_portfolio_priority[project_id] )
+		formatString: #,0
+		displayFolder: 2 Portfolio Status
+		lineageTag: 897103de-0b7d-426e-a83e-3cdae7d71d11
+
+	/// Milestones not yet completed whose planned date has already passed.
+	measure 'Overdue Open Milestones' =
+			CALCULATE (
+			    COUNTROWS ( fact_milestone ),
+			    ISBLANK ( fact_milestone[actual_date] ),
+			    fact_milestone[delay_days] > 0
+			)
+		formatString: #,0
+		displayFolder: 2 Portfolio Status
+		lineageTag: 96b96587-e13e-40a2-9414-0b10c18120ab
+
+	/// Number of early-warning signals (0-3): SPI below 0.97, CPI below 0.95, an overdue open milestone.
+	measure 'Warning Signals' = INT ( [SPI] < 0.97 ) + INT ( [CPI] < 0.95 ) + INT ( [Overdue Open Milestones] > 0 )
+		formatString: #,0
+		displayFolder: 2 Portfolio Status
+		lineageTag: 0a9ddad4-fcec-4ebd-92c3-025c6e25eb2c
+
+	/// Active projects only. Stressed = already yellow or red. Early warning = still green but showing at least one warning signal. Stable = green with no signals.
+	measure 'Early Warning' =
+			VAR IsActive = NOT ISBLANK ( [Active Projects] )
+			VAR Rag = [Portfolio RAG]
+			RETURN
+			    IF (
+			        NOT IsActive, BLANK (),
+			        IF ( Rag <> "أخضر", "متعثر", IF ( [Warning Signals] > 0, "إنذار مبكر", "مستقر" ) )
+			    )
+		displayFolder: 2 Portfolio Status
+		lineageTag: 789e934f-5c66-4bdc-b1a7-2f59f9e9551a
+
+	/// Number of green active projects that show early-warning signals.
+	measure 'Early Warning Projects' = COUNTROWS ( FILTER ( VALUES ( dim_project[project_id] ), [Early Warning] = "إنذار مبكر" ) )
+		formatString: #,0
+		displayFolder: 2 Portfolio Status
+		lineageTag: 2df1636d-a126-468c-99a5-cd1150fee6ae
+
+	/// RAG status shown only for active projects (blank for completed, stopped or cancelled).
+	measure 'Project RAG' = IF ( ISBLANK ( [Active Projects] ), BLANK (), [Portfolio RAG] )
+		displayFolder: 2 Portfolio Status
+		lineageTag: ce5480ea-0188-4c51-9397-97594a7d77a3
+
+	partition _Measures = m
+		mode: import
+		source =
+				let
+				    Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i44FAA==", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [Column1 = _t]),
+				    #"Changed Type" = Table.TransformColumnTypes(Source,{{"Column1", type text}}),
+				    #"Removed Columns" = Table.RemoveColumns(#"Changed Type",{"Column1"})
+				in
+				    #"Removed Columns"
+
+	annotation PBI_ResultType = Table
+

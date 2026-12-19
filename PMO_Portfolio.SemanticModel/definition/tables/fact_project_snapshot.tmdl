@@ -1,0 +1,148 @@
+table fact_project_snapshot
+	lineageTag: 6287bf65-caed-465b-82e5-8bc19402cf22
+
+	column snapshot_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 0727d27f-9389-4954-b542-67781b2cd9a9
+		summarizeBy: sum
+		sourceColumn: snapshot_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column project_id
+		dataType: int64
+		formatString: 0
+		lineageTag: a04e0f1e-d843-4fbf-9029-c41d9f445717
+		summarizeBy: none
+		sourceColumn: project_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_key
+		dataType: int64
+		formatString: 0
+		lineageTag: f0451eb4-7d8b-4bd7-97be-7073d889c2a0
+		summarizeBy: none
+		sourceColumn: date_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column planned_pct
+		dataType: double
+		lineageTag: 0ff3b576-0531-43cb-b180-b622204593f0
+		summarizeBy: sum
+		sourceColumn: planned_pct
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column actual_pct
+		dataType: double
+		lineageTag: 5ed5e88e-55ce-4695-a138-5d0244a76cf4
+		summarizeBy: sum
+		sourceColumn: actual_pct
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column pv_sar
+		dataType: double
+		lineageTag: 49b49b7d-dcb0-4754-a30d-bd4f89103219
+		summarizeBy: sum
+		sourceColumn: pv_sar
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column ev_sar
+		dataType: double
+		lineageTag: 6e7d4f66-c300-4611-a7b1-f36a0c757871
+		summarizeBy: sum
+		sourceColumn: ev_sar
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column ac_sar
+		dataType: double
+		lineageTag: 874518c6-5dc5-4e2e-97ad-9bbd0ebad9db
+		summarizeBy: sum
+		sourceColumn: ac_sar
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column cpi
+		dataType: double
+		lineageTag: 17d628c4-1956-488b-9520-5653ed03b1f9
+		summarizeBy: sum
+		sourceColumn: cpi
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column spi
+		dataType: double
+		lineageTag: 5ad7c60e-a08f-4362-b40a-a88992c47c35
+		summarizeBy: sum
+		sourceColumn: spi
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column eac_sar
+		dataType: double
+		lineageTag: 72f10136-dcc5-485e-a160-42a59fb5b500
+		summarizeBy: sum
+		sourceColumn: eac_sar
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column rag_status
+		dataType: string
+		lineageTag: 17d2a01a-bdcc-4389-a905-188808d33535
+		summarizeBy: none
+		sourceColumn: rag_status
+
+		annotation SummarizationSetBy = Automatic
+
+	column client_satisfaction
+		dataType: double
+		lineageTag: 317999b4-2827-4a73-a446-32551677b589
+		summarizeBy: sum
+		sourceColumn: client_satisfaction
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column team_size
+		dataType: int64
+		formatString: 0
+		lineageTag: 2cfba1ef-d931-4d3b-a46d-38428c33aea0
+		summarizeBy: sum
+		sourceColumn: team_size
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fact_project_snapshot = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database("DESKTOP-56PKSL9", "PMO_Analytics"),
+				    dbo_fact_project_snapshot = Source{[Schema="dbo",Item="fact_project_snapshot"]}[Data]
+				in
+				    dbo_fact_project_snapshot
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,92 @@
+relationship f771a646-affb-485b-b659-5c9b8d88aec2
+	fromColumn: dim_project.category_id
+	toColumn: dim_category.category_id
+
+	annotation PBI_IsFromSource = FS
+
+relationship c9bad2e1-ca4c-48d5-ba87-a2d634024d03
+	fromColumn: dim_project.client_id
+	toColumn: dim_client.client_id
+
+	annotation PBI_IsFromSource = FS
+
+relationship 20464358-bc3c-4ae2-b05c-02ac4f503cba
+	isActive: false
+	fromColumn: dim_project.pm_id
+	toColumn: dim_employee.employee_id
+
+	annotation PBI_IsFromSource = FS
+
+relationship 734e4489-1fff-4412-8392-e16c0ec4481f
+	fromColumn: fact_change_request.project_id
+	toColumn: dim_project.project_id
+
+	annotation PBI_IsFromSource = FS
+
+relationship 893c90fa-f29e-49a6-9422-4248abd4c12f
+	fromColumn: fact_milestone.project_id
+	toColumn: dim_project.project_id
+
+	annotation PBI_IsFromSource = FS
+
+relationship cb61fe7a-7ccb-44fa-aad8-e877306bf1a4
+	fromColumn: fact_project_snapshot.date_key
+	toColumn: dim_date.date_key
+
+	annotation PBI_IsFromSource = FS
+
+relationship dbfdfce5-f039-4eda-9e0e-4455fdaff9f8
+	fromColumn: fact_project_snapshot.project_id
+	toColumn: dim_project.project_id
+
+	annotation PBI_IsFromSource = FS
+
+relationship b2222976-024d-4e27-a440-e94faf3e677e
+	fromColumn: fact_quality.project_id
+	toColumn: dim_project.project_id
+
+	annotation PBI_IsFromSource = FS
+
+relationship 4438c1a9-83c7-4a61-8549-d094ccd7162f
+	isActive: false
+	fromColumn: fact_risk.owner_id
+	toColumn: dim_employee.employee_id
+
+	annotation PBI_IsFromSource = FS
+
+relationship af5548b7-a773-481c-9c40-747b64dd77b3
+	fromColumn: fact_risk.project_id
+	toColumn: dim_project.project_id
+
+	annotation PBI_IsFromSource = FS
+
+relationship aa24c4d8-16b4-4942-90f7-4787481525f8
+	fromColumn: fact_timesheet.date_key
+	toColumn: dim_date.date_key
+
+	annotation PBI_IsFromSource = FS
+
+relationship 85b137ae-7ad1-4905-916e-3306a5a65375
+	fromColumn: fact_timesheet.employee_id
+	toColumn: dim_employee.employee_id
+
+	annotation PBI_IsFromSource = FS
+
+relationship 2fe490f2-4306-4a6b-97b2-d5082507c1e9
+	fromColumn: fact_timesheet.project_id
+	toColumn: dim_project.project_id
+
+	annotation PBI_IsFromSource = FS
+
+relationship 9077a65b-d7b8-7f2e-ca36-af4328405d60
+	crossFilteringBehavior: bothDirections
+	fromCardinality: one
+	fromColumn: dim_project.project_id
+	toColumn: vw_last_snapshot.project_id
+
+relationship 263a1067-f904-1dd4-a0f3-2618e5c088ed
+	crossFilteringBehavior: bothDirections
+	fromCardinality: one
+	fromColumn: dim_project.project_id
+	toColumn: vw_portfolio_priority.project_id
+

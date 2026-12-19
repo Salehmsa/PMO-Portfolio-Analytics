@@ -1,0 +1,7 @@
+# old/duplicate Power BI files and backups
+*.pbix
+_backup_*
+**/.pbi/cache.abf
+**/.pbi/localSettings.json
+# personal interview prep
+PMO_Project_Presentation_Guide.docx

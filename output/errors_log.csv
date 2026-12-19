@@ -1,0 +1,163 @@
+﻿table,row_key,column,error_type,original_value,injected_value
+fact_project_snapshot,39,ac_sar,قيمة فارغة,69267.93,
+fact_project_snapshot,130,ac_sar,قيمة فارغة,3474741.84,
+fact_project_snapshot,349,ac_sar,قيمة فارغة,410665.43,
+fact_project_snapshot,14,ac_sar,قيمة فارغة,1934531.81,
+fact_project_snapshot,302,ac_sar,قيمة فارغة,854525.96,
+fact_project_snapshot,254,ac_sar,قيمة فارغة,5511764.33,
+fact_project_snapshot,322,ac_sar,قيمة فارغة,900119.95,
+fact_project_snapshot,299,ac_sar,قيمة فارغة,458696.04,
+fact_project_snapshot,454,ac_sar,قيمة فارغة,1809312.43,
+fact_project_snapshot,185,ac_sar,قيمة فارغة,355464.35,
+fact_project_snapshot,480,ac_sar,قيمة فارغة,365496.92,
+fact_project_snapshot,453,actual_pct,قيمة خارج النطاق,89.63,117.94
+fact_project_snapshot,445,actual_pct,قيمة خارج النطاق,97.42,109.3
+fact_project_snapshot,161,actual_pct,قيمة خارج النطاق,52.72,120.35
+fact_timesheet,6532,(الصف كاملاً),صف مكرر,نسخة من timesheet_id=3043,
+fact_timesheet,6533,(الصف كاملاً),صف مكرر,نسخة من timesheet_id=2450,
+fact_timesheet,6534,(الصف كاملاً),صف مكرر,نسخة من timesheet_id=6052,
+fact_timesheet,6535,(الصف كاملاً),صف مكرر,نسخة من timesheet_id=6073,
+fact_timesheet,6536,(الصف كاملاً),صف مكرر,نسخة من timesheet_id=4856,
+fact_timesheet,6537,(الصف كاملاً),صف مكرر,نسخة من timesheet_id=2156,
+fact_timesheet,6538,(الصف كاملاً),صف مكرر,نسخة من timesheet_id=229,
+fact_timesheet,6539,(الصف كاملاً),صف مكرر,نسخة من timesheet_id=6474,
+fact_timesheet,6540,(الصف كاملاً),صف مكرر,نسخة من timesheet_id=1255,
+fact_timesheet,6541,(الصف كاملاً),صف مكرر,نسخة من timesheet_id=2829,
+fact_timesheet,6542,(الصف كاملاً),صف مكرر,نسخة من timesheet_id=1401,
+fact_timesheet,6543,(الصف كاملاً),صف مكرر,نسخة من timesheet_id=1068,
+fact_timesheet,6544,(الصف كاملاً),صف مكرر,نسخة من timesheet_id=1034,
+fact_timesheet,6545,(الصف كاملاً),صف مكرر,نسخة من timesheet_id=3438,
+fact_timesheet,6546,(الصف كاملاً),صف مكرر,نسخة من timesheet_id=675,
+fact_timesheet,6547,(الصف كاملاً),صف مكرر,نسخة من timesheet_id=3261,
+fact_timesheet,6548,(الصف كاملاً),صف مكرر,نسخة من timesheet_id=5535,
+fact_timesheet,6549,(الصف كاملاً),صف مكرر,نسخة من timesheet_id=1224,
+fact_timesheet,6550,(الصف كاملاً),صف مكرر,نسخة من timesheet_id=1357,
+fact_timesheet,6551,(الصف كاملاً),صف مكرر,نسخة من timesheet_id=3874,
+fact_timesheet,6552,(الصف كاملاً),صف مكرر,نسخة من timesheet_id=4589,
+fact_timesheet,6553,(الصف كاملاً),صف مكرر,نسخة من timesheet_id=4585,
+fact_timesheet,6554,(الصف كاملاً),صف مكرر,نسخة من timesheet_id=4027,
+fact_timesheet,6555,(الصف كاملاً),صف مكرر,نسخة من timesheet_id=2250,
+fact_timesheet,6556,(الصف كاملاً),صف مكرر,نسخة من timesheet_id=821,
+fact_timesheet,6557,(الصف كاملاً),صف مكرر,نسخة من timesheet_id=495,
+fact_timesheet,6558,(الصف كاملاً),صف مكرر,نسخة من timesheet_id=4024,
+fact_timesheet,6559,(الصف كاملاً),صف مكرر,نسخة من timesheet_id=2716,
+fact_timesheet,6560,(الصف كاملاً),صف مكرر,نسخة من timesheet_id=837,
+fact_timesheet,6561,(الصف كاملاً),صف مكرر,نسخة من timesheet_id=1166,
+fact_timesheet,6562,(الصف كاملاً),صف مكرر,نسخة من timesheet_id=585,
+fact_timesheet,6563,(الصف كاملاً),صف مكرر,نسخة من timesheet_id=2486,
+fact_timesheet,6564,(الصف كاملاً),صف مكرر,نسخة من timesheet_id=3059,
+fact_timesheet,6565,(الصف كاملاً),صف مكرر,نسخة من timesheet_id=4685,
+fact_timesheet,6566,(الصف كاملاً),صف مكرر,نسخة من timesheet_id=4544,
+fact_timesheet,6567,(الصف كاملاً),صف مكرر,نسخة من timesheet_id=6497,
+fact_timesheet,6568,(الصف كاملاً),صف مكرر,نسخة من timesheet_id=902,
+fact_timesheet,6569,(الصف كاملاً),صف مكرر,نسخة من timesheet_id=2626,
+fact_timesheet,6570,(الصف كاملاً),صف مكرر,نسخة من timesheet_id=475,
+fact_timesheet,6571,(الصف كاملاً),صف مكرر,نسخة من timesheet_id=1435,
+fact_timesheet,6572,(الصف كاملاً),صف مكرر,نسخة من timesheet_id=4030,
+fact_timesheet,6573,(الصف كاملاً),صف مكرر,نسخة من timesheet_id=4323,
+fact_timesheet,6574,(الصف كاملاً),صف مكرر,نسخة من timesheet_id=834,
+fact_timesheet,6575,(الصف كاملاً),صف مكرر,نسخة من timesheet_id=4799,
+fact_timesheet,6576,(الصف كاملاً),صف مكرر,نسخة من timesheet_id=1628,
+fact_timesheet,6577,(الصف كاملاً),صف مكرر,نسخة من timesheet_id=1406,
+fact_timesheet,6578,(الصف كاملاً),صف مكرر,نسخة من timesheet_id=1601,
+fact_timesheet,6579,(الصف كاملاً),صف مكرر,نسخة من timesheet_id=3013,
+fact_timesheet,6580,(الصف كاملاً),صف مكرر,نسخة من timesheet_id=5992,
+fact_timesheet,6581,(الصف كاملاً),صف مكرر,نسخة من timesheet_id=4159,
+fact_timesheet,6582,(الصف كاملاً),صف مكرر,نسخة من timesheet_id=840,
+fact_timesheet,6583,(الصف كاملاً),صف مكرر,نسخة من timesheet_id=5101,
+fact_timesheet,6584,(الصف كاملاً),صف مكرر,نسخة من timesheet_id=967,
+fact_timesheet,6585,(الصف كاملاً),صف مكرر,نسخة من timesheet_id=2211,
+fact_timesheet,6586,(الصف كاملاً),صف مكرر,نسخة من timesheet_id=6094,
+fact_timesheet,6587,(الصف كاملاً),صف مكرر,نسخة من timesheet_id=3564,
+fact_timesheet,6588,(الصف كاملاً),صف مكرر,نسخة من timesheet_id=6455,
+fact_timesheet,6589,(الصف كاملاً),صف مكرر,نسخة من timesheet_id=4054,
+fact_timesheet,6590,(الصف كاملاً),صف مكرر,نسخة من timesheet_id=2932,
+fact_timesheet,6591,(الصف كاملاً),صف مكرر,نسخة من timesheet_id=455,
+fact_timesheet,6592,(الصف كاملاً),صف مكرر,نسخة من timesheet_id=78,
+fact_timesheet,6593,(الصف كاملاً),صف مكرر,نسخة من timesheet_id=1290,
+fact_timesheet,6594,(الصف كاملاً),صف مكرر,نسخة من timesheet_id=4513,
+fact_timesheet,6595,(الصف كاملاً),صف مكرر,نسخة من timesheet_id=1657,
+fact_timesheet,6596,(الصف كاملاً),صف مكرر,نسخة من timesheet_id=6242,
+fact_timesheet,6597,(الصف كاملاً),صف مكرر,نسخة من timesheet_id=2632,
+fact_timesheet,6598,(الصف كاملاً),صف مكرر,نسخة من timesheet_id=6223,
+fact_timesheet,6599,(الصف كاملاً),صف مكرر,نسخة من timesheet_id=628,
+fact_timesheet,6600,(الصف كاملاً),صف مكرر,نسخة من timesheet_id=4601,
+fact_timesheet,6601,(الصف كاملاً),صف مكرر,نسخة من timesheet_id=5588,
+fact_timesheet,6602,(الصف كاملاً),صف مكرر,نسخة من timesheet_id=757,
+fact_timesheet,6603,(الصف كاملاً),صف مكرر,نسخة من timesheet_id=3941,
+fact_timesheet,6604,(الصف كاملاً),صف مكرر,نسخة من timesheet_id=2948,
+fact_timesheet,6605,(الصف كاملاً),صف مكرر,نسخة من timesheet_id=1533,
+fact_timesheet,6606,(الصف كاملاً),صف مكرر,نسخة من timesheet_id=1422,
+fact_timesheet,6607,(الصف كاملاً),صف مكرر,نسخة من timesheet_id=1143,
+fact_timesheet,6608,(الصف كاملاً),صف مكرر,نسخة من timesheet_id=3163,
+fact_timesheet,6609,(الصف كاملاً),صف مكرر,نسخة من timesheet_id=499,
+fact_timesheet,6610,(الصف كاملاً),صف مكرر,نسخة من timesheet_id=2297,
+fact_timesheet,6611,(الصف كاملاً),صف مكرر,نسخة من timesheet_id=5702,
+fact_timesheet,6612,(الصف كاملاً),صف مكرر,نسخة من timesheet_id=2088,
+fact_timesheet,6613,(الصف كاملاً),صف مكرر,نسخة من timesheet_id=904,
+fact_timesheet,6614,(الصف كاملاً),صف مكرر,نسخة من timesheet_id=5064,
+fact_timesheet,6615,(الصف كاملاً),صف مكرر,نسخة من timesheet_id=6153,
+fact_timesheet,6616,(الصف كاملاً),صف مكرر,نسخة من timesheet_id=5513,
+fact_timesheet,6617,(الصف كاملاً),صف مكرر,نسخة من timesheet_id=601,
+fact_timesheet,6618,(الصف كاملاً),صف مكرر,نسخة من timesheet_id=5449,
+fact_timesheet,6619,(الصف كاملاً),صف مكرر,نسخة من timesheet_id=1729,
+fact_timesheet,6620,(الصف كاملاً),صف مكرر,نسخة من timesheet_id=6016,
+fact_timesheet,6621,(الصف كاملاً),صف مكرر,نسخة من timesheet_id=1885,
+fact_timesheet,6622,(الصف كاملاً),صف مكرر,نسخة من timesheet_id=4449,
+fact_timesheet,6623,(الصف كاملاً),صف مكرر,نسخة من timesheet_id=1870,
+fact_timesheet,6624,(الصف كاملاً),صف مكرر,نسخة من timesheet_id=1001,
+fact_timesheet,6625,(الصف كاملاً),صف مكرر,نسخة من timesheet_id=159,
+fact_timesheet,6626,(الصف كاملاً),صف مكرر,نسخة من timesheet_id=5049,
+fact_timesheet,6627,(الصف كاملاً),صف مكرر,نسخة من timesheet_id=4835,
+fact_timesheet,6628,(الصف كاملاً),صف مكرر,نسخة من timesheet_id=2648,
+fact_timesheet,6629,(الصف كاملاً),صف مكرر,نسخة من timesheet_id=1846,
+fact_timesheet,6413,hours_logged,قيمة شاذة,26.6,328.0
+fact_timesheet,4876,hours_logged,قيمة شاذة,12.9,334.8
+fact_timesheet,2186,hours_logged,قيمة شاذة,18.0,400.5
+fact_timesheet,4474,hours_logged,قيمة شاذة,12.9,403.6
+fact_timesheet,3554,hours_logged,قيمة شاذة,23.0,329.9
+fact_timesheet,1828,hours_logged,قيمة شاذة,20.0,367.4
+fact_timesheet,3282,hours_logged,قيمة شاذة,15.6,369.3
+fact_timesheet,1851,hours_logged,قيمة شاذة,19.2,355.9
+fact_timesheet,2678,hours_logged,قيمة شاذة,10.7,360.5
+fact_timesheet,3042,hours_logged,قيمة شاذة,14.1,464.7
+fact_timesheet,5971,hours_logged,قيمة شاذة,18.8,464.8
+fact_timesheet,4748,hours_logged,قيمة شاذة,13.7,363.7
+fact_timesheet,4808,hours_logged,قيمة شاذة,11.9,425.0
+fact_timesheet,6310,hours_logged,قيمة شاذة,36.8,395.6
+fact_timesheet,4978,hours_logged,قيمة شاذة,9.2,431.5
+fact_timesheet,1303,hours_logged,قيمة شاذة,27.1,314.0
+fact_timesheet,810,hours_logged,قيمة شاذة,35.4,397.1
+fact_timesheet,5133,hours_logged,قيمة شاذة,24.5,392.2
+fact_timesheet,5065,hours_logged,قيمة شاذة,13.5,472.2
+fact_timesheet,5811,hours_logged,قيمة شاذة,14.4,415.7
+fact_timesheet,32,hours_logged,قيمة شاذة,29.3,412.2
+fact_timesheet,6446,hours_logged,قيمة شاذة,28.6,461.4
+fact_timesheet,984,hours_logged,قيمة شاذة,32.3,447.6
+fact_timesheet,2605,hours_logged,قيمة شاذة,17.7,323.7
+fact_timesheet,3665,hours_logged,قيمة شاذة,9.9,407.3
+fact_timesheet,2026,hours_logged,قيمة شاذة,26.0,382.8
+fact_timesheet,1659,hours_logged,قيمة شاذة,25.8,429.7
+fact_timesheet,2983,hours_logged,قيمة شاذة,26.8,456.2
+fact_timesheet,7,hours_logged,قيمة شاذة,160.2,307.1
+fact_timesheet,2686,hours_logged,قيمة شاذة,15.5,373.9
+fact_timesheet,4598,hours_logged,قيمة شاذة,13.4,398.3
+fact_timesheet,5532,hours_logged,قيمة شاذة,16.9,380.6
+fact_timesheet,3356,hours_logged,قيمة شاذة,11.8,375.8
+fact_milestone,217,actual_date,تاريخ قبل بداية المشروع,2026-09-22,2025-08-11
+fact_milestone,67,actual_date,تاريخ قبل بداية المشروع,2025-04-05,2024-09-29
+fact_milestone,175,actual_date,تاريخ قبل بداية المشروع,2026-03-12,2025-06-07
+fact_milestone,364,actual_date,تاريخ قبل بداية المشروع,2026-09-03,2026-02-19
+fact_risk,2,risk_category,تهجئة/مسافة غير متسقة,الموارد,الموارد 
+fact_risk,89,status,تهجئة/مسافة غير متسقة,مُغلق,مغلق
+fact_risk,323,risk_category,تهجئة/مسافة غير متسقة,الامتثال,الامتثال 
+fact_risk,318,risk_category,تهجئة/مسافة غير متسقة,الامتثال,الامتثال 
+fact_risk,188,status,تهجئة/مسافة غير متسقة,مُغلق,مغلق
+fact_risk,246,risk_category,تهجئة/مسافة غير متسقة,سلسلة الإمداد,سلسلة الامداد
+fact_risk,270,risk_category,تهجئة/مسافة غير متسقة,سلسلة الإمداد,سلسله الامداد
+fact_risk,135,status,تهجئة/مسافة غير متسقة,مُغلق,مغلق
+fact_risk,292,status,تهجئة/مسافة غير متسقة,تحقق,تحقّق
+fact_risk,236,status,تهجئة/مسافة غير متسقة,تحقق,تحقّق
+dim_client,4,client_sector,مسافة زائدة,صحي,صحي 
+dim_client,3,client_sector,صيغة مختلفة (ي/ى),حكومي,حكومى
+fact_change_request,100,decision_date,قرار قبل الطلب,2026-06-11,2026-05-26

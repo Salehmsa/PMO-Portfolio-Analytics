@@ -1,0 +1,80 @@
+table fact_milestone
+	lineageTag: 6e97d251-dd81-4d89-a50f-3940fa86cd25
+
+	column milestone_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 29d79019-0549-4732-b31e-d6f2148b4147
+		summarizeBy: sum
+		sourceColumn: milestone_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column project_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 50acabe4-916e-47a7-9635-4e49c506d312
+		summarizeBy: none
+		sourceColumn: project_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column milestone_name
+		dataType: string
+		lineageTag: cd36d424-2555-4b22-b4a0-fe9f64ec2d78
+		summarizeBy: none
+		sourceColumn: milestone_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column planned_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: b6e8528a-1e42-4bf9-84ca-e136b5195d31
+		summarizeBy: none
+		sourceColumn: planned_date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column actual_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 0832ee84-c22a-4639-8bc2-6cc93b8d7c34
+		summarizeBy: none
+		sourceColumn: actual_date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column delay_days
+		dataType: int64
+		formatString: 0
+		lineageTag: 6f402392-6b4d-4ca3-8c52-eeb213f11797
+		summarizeBy: sum
+		sourceColumn: delay_days
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_critical
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: aa9011af-5198-4fee-976b-8c84beca9467
+		summarizeBy: none
+		sourceColumn: is_critical
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fact_milestone = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database("DESKTOP-56PKSL9", "PMO_Analytics"),
+				    dbo_fact_milestone = Source{[Schema="dbo",Item="fact_milestone"]}[Data]
+				in
+				    dbo_fact_milestone
+
+	annotation PBI_ResultType = Table
+

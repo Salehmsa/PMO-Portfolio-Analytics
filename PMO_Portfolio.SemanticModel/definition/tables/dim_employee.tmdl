@@ -1,0 +1,74 @@
+table dim_employee
+	lineageTag: cfc21ee1-5291-48b7-a8b6-5c376c371572
+
+	column employee_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 35995655-b3dd-4001-a773-72cb8b32a823
+		summarizeBy: none
+		sourceColumn: employee_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column employee_name
+		dataType: string
+		lineageTag: 1f3d8758-66ea-4c69-907f-1cc55ab057a1
+		summarizeBy: none
+		sourceColumn: employee_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column role
+		dataType: string
+		lineageTag: 6c249039-cf2b-4efb-bbf3-945a1476669b
+		summarizeBy: none
+		sourceColumn: role
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_pm
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: e336e2c9-b47e-400e-801b-dff045b91a78
+		summarizeBy: none
+		sourceColumn: is_pm
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_saudi
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 0da23e4c-a582-4a42-9014-af8a6637031f
+		summarizeBy: none
+		sourceColumn: is_saudi
+
+		annotation SummarizationSetBy = Automatic
+
+	column hourly_cost_sar
+		dataType: double
+		lineageTag: fdb7f688-9680-4ec7-92ee-00b2676c1c72
+		summarizeBy: none
+		sourceColumn: hourly_cost_sar
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column monthly_capacity_hours
+		dataType: int64
+		formatString: 0
+		lineageTag: 8d6084ba-fef9-4ca7-990c-8bb5b94f6040
+		summarizeBy: none
+		sourceColumn: monthly_capacity_hours
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_employee = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database("DESKTOP-56PKSL9", "PMO_Analytics"),
+				    dbo_dim_employee = Source{[Schema="dbo",Item="dim_employee"]}[Data]
+				in
+				    dbo_dim_employee
+

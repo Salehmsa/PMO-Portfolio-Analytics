@@ -1,0 +1,64 @@
+table dim_client
+	lineageTag: 1ab5e4d8-79cc-401c-a23f-27995ae7e7ff
+
+	column client_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 6abfc494-2932-4b3e-bf81-25d768eded9b
+		summarizeBy: none
+		sourceColumn: client_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column client_name
+		dataType: string
+		lineageTag: 723456b5-96de-4755-90e9-d0f818320fb8
+		summarizeBy: none
+		sourceColumn: client_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column client_sector
+		dataType: string
+		lineageTag: 4f020768-154b-47f2-955b-213f23d6d879
+		summarizeBy: none
+		sourceColumn: client_sector
+
+		annotation SummarizationSetBy = Automatic
+
+	column client_size
+		dataType: string
+		lineageTag: 5d9fe790-6970-4a4d-9054-60b60406d660
+		summarizeBy: none
+		sourceColumn: client_size
+
+		annotation SummarizationSetBy = Automatic
+
+	column region
+		dataType: string
+		lineageTag: 3280171f-6e2f-4ec2-85e3-b29caf979ae3
+		summarizeBy: none
+		sourceColumn: region
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_government
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: cb784ea8-d9cd-4257-a4ea-51ae60f6f7d6
+		summarizeBy: none
+		sourceColumn: is_government
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_client = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database("DESKTOP-56PKSL9", "PMO_Analytics"),
+				    dbo_dim_client = Source{[Schema="dbo",Item="dim_client"]}[Data]
+				in
+				    dbo_dim_client
+
+	annotation PBI_ResultType = Table
+

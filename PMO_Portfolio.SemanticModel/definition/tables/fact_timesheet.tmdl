@@ -1,0 +1,80 @@
+table fact_timesheet
+	lineageTag: 3fa01f7d-1b72-4a53-b876-1d5c8a7e11cb
+
+	column timesheet_id
+		dataType: int64
+		formatString: 0
+		lineageTag: e1e91af1-7455-4672-82eb-88ce0d242ef7
+		summarizeBy: sum
+		sourceColumn: timesheet_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column employee_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 0a440948-4759-4a9f-9f25-9374ab816707
+		summarizeBy: none
+		sourceColumn: employee_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column project_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 4bc2e5b1-4211-4355-b18b-d47a0d1c169a
+		summarizeBy: none
+		sourceColumn: project_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_key
+		dataType: int64
+		formatString: 0
+		lineageTag: aa690c29-6720-4404-93df-5eecfcdb6b25
+		summarizeBy: none
+		sourceColumn: date_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column hours_logged
+		dataType: double
+		lineageTag: b5988de8-9cea-4a87-893a-33cc2ed6ea82
+		summarizeBy: sum
+		sourceColumn: hours_logged
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column overtime_hours
+		dataType: double
+		lineageTag: 43cbef0d-b497-4828-8b82-6321692d6230
+		summarizeBy: sum
+		sourceColumn: overtime_hours
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column cost_sar
+		dataType: double
+		lineageTag: 395dc74e-64d7-471c-9cd1-ac0794cac9b4
+		summarizeBy: sum
+		sourceColumn: cost_sar
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition fact_timesheet = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database("DESKTOP-56PKSL9", "PMO_Analytics"),
+				    dbo_fact_timesheet = Source{[Schema="dbo",Item="fact_timesheet"]}[Data]
+				in
+				    dbo_fact_timesheet
+
+	annotation PBI_ResultType = Table
+

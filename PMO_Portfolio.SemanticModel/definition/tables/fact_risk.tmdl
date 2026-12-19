@@ -1,0 +1,124 @@
+table fact_risk
+	lineageTag: 90064a43-d9a6-4644-8cb9-d057e0aa0655
+
+	column risk_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 1ff21982-f197-46f8-8951-9ff64f35aa85
+		summarizeBy: sum
+		sourceColumn: risk_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column project_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 744b6b34-c20d-4513-aef6-8818abf4ea12
+		summarizeBy: none
+		sourceColumn: project_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column owner_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 72eb905f-72e4-4960-8ae4-2262b65f0006
+		summarizeBy: sum
+		sourceColumn: owner_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column risk_category
+		dataType: string
+		lineageTag: 316a90b6-5d80-49a0-8b3d-e0aff468adf2
+		summarizeBy: none
+		sourceColumn: risk_category
+
+		annotation SummarizationSetBy = Automatic
+
+	column root_cause
+		dataType: string
+		lineageTag: 0959ca1d-c5e7-4cb9-8268-bd663c0f2df5
+		summarizeBy: none
+		sourceColumn: root_cause
+
+		annotation SummarizationSetBy = Automatic
+
+	column probability
+		dataType: int64
+		formatString: 0
+		lineageTag: 3f940b34-660b-47da-bc0f-c42deda453cd
+		summarizeBy: sum
+		sourceColumn: probability
+
+		annotation SummarizationSetBy = Automatic
+
+	column impact
+		dataType: int64
+		formatString: 0
+		lineageTag: c38cd2ec-c821-42d3-b3f3-e8dcbb3459e7
+		summarizeBy: sum
+		sourceColumn: impact
+
+		annotation SummarizationSetBy = Automatic
+
+	column risk_score
+		dataType: int64
+		formatString: 0
+		lineageTag: 9d702bf9-f9bc-45f6-b5fd-23119d712728
+		summarizeBy: sum
+		sourceColumn: risk_score
+
+		annotation SummarizationSetBy = Automatic
+
+	column identified_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 8ff57237-a658-4922-adb2-a20245863f09
+		summarizeBy: none
+		sourceColumn: identified_date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column closed_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: a82187c2-1170-4c9a-a31f-192ff09b4c38
+		summarizeBy: none
+		sourceColumn: closed_date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column status
+		dataType: string
+		lineageTag: e9841600-66ee-4c51-9e36-5c3d7458f71c
+		summarizeBy: none
+		sourceColumn: status
+
+		annotation SummarizationSetBy = Automatic
+
+	column exposure_sar
+		dataType: double
+		lineageTag: 25f2eca9-e699-4c02-a5a6-3e05e4dd38b6
+		summarizeBy: sum
+		sourceColumn: exposure_sar
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition fact_risk = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database("DESKTOP-56PKSL9", "PMO_Analytics"),
+				    dbo_fact_risk = Source{[Schema="dbo",Item="fact_risk"]}[Data]
+				in
+				    dbo_fact_risk
+
+	annotation PBI_ResultType = Table
+

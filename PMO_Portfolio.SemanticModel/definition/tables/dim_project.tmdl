@@ -1,0 +1,134 @@
+table dim_project
+	lineageTag: 83cc912f-7926-45a1-8511-3d9add356af6
+
+	column project_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 81e1f512-9adb-4dfb-b8a7-5d45560c661c
+		summarizeBy: none
+		sourceColumn: project_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column project_code
+		dataType: string
+		lineageTag: 32138859-4f85-4e92-8fb5-dc96ed0bf04d
+		summarizeBy: none
+		sourceColumn: project_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column project_name
+		dataType: string
+		lineageTag: 08b6c73d-b5dc-4ff9-9757-b899610eba75
+		summarizeBy: none
+		sourceColumn: project_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column category_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 284ce4c9-f70a-4d76-9213-88c1ac082245
+		summarizeBy: none
+		sourceColumn: category_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column client_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 1e6c9d3d-b4c0-48b7-9722-50e67b6abec4
+		summarizeBy: none
+		sourceColumn: client_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column pm_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 04aaabfc-9271-4898-9fe4-77090c566abb
+		summarizeBy: sum
+		sourceColumn: pm_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column start_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: c9c527a3-327c-437c-8bb5-e8cf8c77177a
+		summarizeBy: none
+		sourceColumn: start_date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column planned_end_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 5d99ba9d-24c5-4899-81a3-8c93fc5a159b
+		summarizeBy: none
+		sourceColumn: planned_end_date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column actual_end_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 66f83e72-bc39-4938-8372-73990fd4b5a9
+		summarizeBy: none
+		sourceColumn: actual_end_date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column bac_sar
+		dataType: double
+		lineageTag: c045f533-dcab-4dbd-92ad-efd1ff1e39c7
+		summarizeBy: sum
+		sourceColumn: bac_sar
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column strategic_score
+		dataType: int64
+		formatString: 0
+		lineageTag: 5c55c4ce-e111-4456-8bf1-01a85d2d8161
+		summarizeBy: sum
+		sourceColumn: strategic_score
+
+		annotation SummarizationSetBy = Automatic
+
+	column vision2030_theme
+		dataType: string
+		lineageTag: ac3423bb-4fa9-4664-bea0-20f4be1ff961
+		summarizeBy: none
+		sourceColumn: vision2030_theme
+
+		annotation SummarizationSetBy = Automatic
+
+	column status
+		dataType: string
+		lineageTag: 8b383917-b431-47e2-b9a1-de64636778ed
+		summarizeBy: none
+		sourceColumn: status
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_project = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database("DESKTOP-56PKSL9", "PMO_Analytics"),
+				    dbo_dim_project = Source{[Schema="dbo",Item="dim_project"]}[Data]
+				in
+				    dbo_dim_project
+
+	annotation PBI_ResultType = Table
+

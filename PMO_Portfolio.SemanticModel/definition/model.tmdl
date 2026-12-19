@@ -1,0 +1,32 @@
+model Model
+	culture: en-GB
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-GB
+	valueFilterBehavior: independent
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 0
+
+annotation PBI_QueryOrder = ["vw_last_snapshot","vw_portfolio_priority","dim_category","dim_client","dim_date","dim_employee","dim_project","fact_change_request","fact_milestone","fact_project_snapshot","fact_quality","fact_risk","fact_timesheet","_Measures"]
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table vw_last_snapshot
+ref table vw_portfolio_priority
+ref table dim_category
+ref table dim_client
+ref table dim_date
+ref table dim_employee
+ref table dim_project
+ref table fact_change_request
+ref table fact_milestone
+ref table fact_project_snapshot
+ref table fact_quality
+ref table fact_risk
+ref table fact_timesheet
+ref table _Measures
+
+ref cultureInfo en-GB
+

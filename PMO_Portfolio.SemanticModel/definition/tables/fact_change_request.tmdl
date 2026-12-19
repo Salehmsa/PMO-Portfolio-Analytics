@@ -1,0 +1,97 @@
+table fact_change_request
+	lineageTag: 73458f33-8c73-4699-bfcd-97ef049cee3a
+
+	column cr_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 9c22ef44-4a69-47ac-8571-693b31d41a47
+		summarizeBy: sum
+		sourceColumn: cr_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column project_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 7b868868-cb7d-447f-8119-e0fb4770981d
+		summarizeBy: none
+		sourceColumn: project_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column request_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: bb0f91ba-9d49-4bb7-9f14-424b0ce49ed1
+		summarizeBy: none
+		sourceColumn: request_date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column decision_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: af20c5d8-6e40-4e0f-9ab7-b245e1f88c92
+		summarizeBy: none
+		sourceColumn: decision_date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column change_type
+		dataType: string
+		lineageTag: d5bc207f-760a-4f6d-aa66-caf3cfac0080
+		summarizeBy: none
+		sourceColumn: change_type
+
+		annotation SummarizationSetBy = Automatic
+
+	column requested_by
+		dataType: string
+		lineageTag: 88646ace-e3c1-4156-b1bf-ea912d587a65
+		summarizeBy: none
+		sourceColumn: requested_by
+
+		annotation SummarizationSetBy = Automatic
+
+	column cost_impact_sar
+		dataType: double
+		lineageTag: 85019b7b-e469-46da-ac20-afa327933fff
+		summarizeBy: sum
+		sourceColumn: cost_impact_sar
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column schedule_impact_days
+		dataType: int64
+		formatString: 0
+		lineageTag: bb6bf735-b4e9-44f4-b47d-0f8f68e21e3d
+		summarizeBy: sum
+		sourceColumn: schedule_impact_days
+
+		annotation SummarizationSetBy = Automatic
+
+	column decision
+		dataType: string
+		lineageTag: 42a0f363-c784-48a1-98e2-48ff18439500
+		summarizeBy: none
+		sourceColumn: decision
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fact_change_request = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database("DESKTOP-56PKSL9", "PMO_Analytics"),
+				    dbo_fact_change_request = Source{[Schema="dbo",Item="fact_change_request"]}[Data]
+				in
+				    dbo_fact_change_request
+
+	annotation PBI_ResultType = Table
+

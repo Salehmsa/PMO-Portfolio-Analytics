@@ -1,0 +1,109 @@
+table dim_date
+	lineageTag: b0f21c20-3754-4faf-8e5b-fd487cec9c53
+	dataCategory: Time
+
+	column date_key
+		dataType: int64
+		formatString: 0
+		lineageTag: f39aa294-b41d-48a0-b6aa-e073fa8a3353
+		summarizeBy: none
+		sourceColumn: date_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column full_date
+		dataType: dateTime
+		isKey
+		formatString: Long Date
+		lineageTag: a3d6fc9f-3889-4985-a5bd-260c07d22f58
+		summarizeBy: none
+		sourceColumn: full_date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column year
+		dataType: int64
+		formatString: 0
+		lineageTag: f72b3c3a-c071-45b2-862a-bc1bc485a498
+		summarizeBy: sum
+		sourceColumn: year
+
+		annotation SummarizationSetBy = Automatic
+
+	column quarter
+		dataType: int64
+		formatString: 0
+		lineageTag: 92ec04df-3754-42ef-9d44-373dcd03ca72
+		summarizeBy: sum
+		sourceColumn: quarter
+
+		annotation SummarizationSetBy = Automatic
+
+	column month_num
+		dataType: int64
+		formatString: 0
+		lineageTag: d2c79264-bc5e-4e20-9276-2f641f3d0b87
+		summarizeBy: sum
+		sourceColumn: month_num
+
+		annotation SummarizationSetBy = Automatic
+
+	column month_name_ar
+		dataType: string
+		lineageTag: a64d6816-8222-4426-ac11-21df42ffdc71
+		summarizeBy: none
+		sourceColumn: month_name_ar
+		sortByColumn: month_num
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column month_name_en
+		dataType: string
+		lineageTag: b886b674-614f-4be8-b42e-cac746f44fde
+		summarizeBy: none
+		sourceColumn: month_name_en
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_ramadan
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 860b80ee-0ae9-4839-9b08-46d9ea34c2fa
+		summarizeBy: none
+		sourceColumn: is_ramadan
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_hajj_season
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 86e97894-58eb-4cb2-ad5c-e171a8c1ffcd
+		summarizeBy: none
+		sourceColumn: is_hajj_season
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_month_end
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: bd3ec6fe-c92f-43a5-aefe-7f9056c47b2f
+		summarizeBy: none
+		sourceColumn: is_month_end
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_date = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database("DESKTOP-56PKSL9", "PMO_Analytics"),
+				    dbo_dim_date = Source{[Schema="dbo",Item="dim_date"]}[Data]
+				in
+				    dbo_dim_date
+
+	annotation PBI_ResultType = Table
+
