@@ -63,7 +63,7 @@ Power BI (PBIP)       →  star schema, 39 DAX measures, 4-page dashboard
 | Milestones late by more than 7 days | 34.1 % |
 | Overall utilization | 87.4 % (QA 116.8 %, PM 58.5 %) |
 
-Five projects account for 68 % of the forecast overrun, and one of them holds seven of the ten largest open risks — attention should be targeted, not spread.
+Five projects account for 67 % of the net forecast overrun, and one of them holds seven of the ten largest open risks — attention should be targeted, not spread.
 
 ### Data quality
 162 errors were injected on purpose (missing actual costs, duplicate timesheet rows, outlier hours, ...). Each was detected by a SQL check, fixed in `05_clean_data.sql`, and logged. Dashboard figures were reconciled against SQL results.
@@ -146,7 +146,7 @@ docs/screenshots/       dashboard screenshots
 - 62 خطراً مفتوحاً بتعرض 16.97 مليون، منها 14 عالية.
 - 34.1% من المراحل تأخرت أكثر من 7 أيام.
 - الاستغلال الكلي 87.4% (ضمان الجودة 116.8%، مديرو المشاريع 58.5%).
-- خمسة مشاريع تمثل 68% من التجاوز المتوقع، وأحدها يحمل سبعاً من أكبر عشرة مخاطر.
+- خمسة مشاريع تمثل 67% من صافي التجاوز المتوقع، وأحدها يحمل سبعاً من أكبر عشرة مخاطر.
 
 ### التشغيل
 1. شغّل `generate_pmo_data.py` وأنشئ قاعدة `PMO_Analytics` في SQL Server.
