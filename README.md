@@ -5,6 +5,8 @@ Earned Value, risk exposure, resource utilization, quality, change control, and 
 
 [العربية](#العربية) · [English](#english)
 
+**[Live interactive dashboard](https://salehmsa.github.io/PMO-Portfolio-Analytics/)** — Arabic/English, light/dark, global filters (category, status, client sector, RAG).
+
 > **Note on scope.** The project is *inspired by* the seven PMO service lines publicly listed by MIS (planning, resources, risk, budget, quality, change, stakeholders) plus portfolio governance. All data is **synthetic**. It does not reproduce any company's projects, clients, tools or methodology.
 
 ---
@@ -79,7 +81,8 @@ PMO_Portfolio.pbip      open this in Power BI Desktop
 PMO_Portfolio.SemanticModel/   tables, relationships, measures (TMDL)
 PMO_Portfolio.Report/          report pages (PBIR)
 PMO_Executive_Report.docx      executive report (Arabic)
-docs/screenshots/       dashboard screenshots
+docs/index.html         interactive HTML dashboard (GitHub Pages)
+docs/screenshots/       Power BI dashboard screenshots
 ```
 
 ### How to run
@@ -89,6 +92,8 @@ docs/screenshots/       dashboard screenshots
 4. Open `PMO_Portfolio.pbip` in Power BI Desktop (June 2025 or later; PBIP/PBIR enabled) and refresh against your server.
 
 ### Dashboard
+Interactive version: **[salehmsa.github.io/PMO-Portfolio-Analytics/](https://salehmsa.github.io/PMO-Portfolio-Analytics/)**. The screenshots below are from the Power BI report.
+
 ![Executive Summary](docs/screenshots/01_executive_summary.png)
 ![Cost and Schedule](docs/screenshots/02_cost_schedule.png)
 ![Risk](docs/screenshots/03_risk.png)
@@ -109,6 +114,8 @@ docs/screenshots/       dashboard screenshots
 القيمة المكتسبة، التعرض للمخاطر، استغلال الموارد، الجودة، التغيير، وطبقة إنذار مبكر فوق نظام الألوان RAG.
 
 > **نطاق المشروع:** مشروع **مستوحى من** خدمات PMO السبع المعلنة لدى MIS (التخطيط، الموارد، المخاطر، الميزانية، الجودة، التغيير، أصحاب المصلحة) مع حوكمة المحافظ. جميع البيانات **اصطناعية**، ولا يحاكي مشاريع أي شركة أو عملاءها أو أدواتها أو منهجيتها.
+
+**[اللوحة التفاعلية](https://salehmsa.github.io/PMO-Portfolio-Analytics/)** — عربي/إنجليزي، فاتح/داكن، مع فلاتر عامة (الفئة، الحالة، قطاع العميل، RAG).
 
 ### الأسئلة التي يجيب عنها
 - هل المحفظة ضمن الميزانية والجدول، وأين تذهب الأموال؟
